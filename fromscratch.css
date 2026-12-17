@@ -1,0 +1,179 @@
+/* Scratch-page styles: colors, typography, layout, and responsive embeds. */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f2f0e9;
+  color: #25342e;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+.wrap {
+  width: min(920px, calc(100% - 36px));
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  min-height: 390px;
+  align-items: center;
+  color: #fff;
+  background: linear-gradient(90deg, rgb(17 43 38 / 78%), rgb(17 43 38 / 15%)),
+    url('../assets/img/home-bg.jpg') center 52% / cover;
+}
+
+.hero .wrap {
+  padding: 62px 0;
+}
+
+.hero h1 {
+  margin: .2em 0;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 1;
+}
+
+.hero p {
+  font-size: 1.2rem;
+}
+
+.eyebrow {
+  color: #52745c;
+  font: 700 .75rem / 1.4 Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  color: #e4c89a;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 17px;
+  border-radius: 3px;
+  background: #e4c89a;
+  color: #263b32;
+  font: 700 .9rem Arial, sans-serif;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 21px 0;
+}
+
+.nav a,
+.card a,
+.back a {
+  color: #315f4b;
+}
+
+.card {
+  margin: 20px 0;
+  padding: clamp(22px, 5vw, 42px);
+  border: 1px solid #e1ded2;
+  border-radius: 8px;
+  background: #fffefa;
+  box-shadow: 0 8px 25px rgb(41 58 48 / 6%);
+}
+
+.card h2 {
+  margin: .15em 0 .6em;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.intro img {
+  width: 100%;
+  height: 260px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.card ol {
+  padding-left: 1.4rem;
+}
+
+.card ul {
+  margin: .35rem 0 .8rem;
+}
+
+.photo {
+  text-align: center;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.photo p {
+  margin: .8em 0 0;
+  color: #68756d;
+  font-style: italic;
+}
+
+.video,
+.tableau {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e9eee9;
+}
+
+.video iframe,
+.tableau iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.back {
+  padding: 10px;
+  text-align: center;
+}
+
+footer {
+  padding: 25px;
+  color: #65736b;
+  font: .85rem Arial, sans-serif;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .intro img {
+    height: 210px;
+  }
+
+  .hero {
+    min-height: 340px;
+  }
+}
