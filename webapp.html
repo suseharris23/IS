@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e9">
+  <title>Passport Quiz | Travel Game</title>
+  <style>
+    :root{--ink:#25342e;--muted:#68756d;--paper:#f2f0e9;--card:#fffefa;--line:#e1ded2;--green:#315f4b;--green-dark:#244837;--gold:#e4c89a;--red:#a5453b}*{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 10% 8%,#e4c89a55,transparent 25rem),radial-gradient(ellipse at 95% 92%,#315f4b20,transparent 30rem),var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}.game{width:min(100%,620px);padding:clamp(22px,5vw,38px);border:1px solid #fff;border-radius:24px;background:var(--card);box-shadow:0 22px 70px #3630221a}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:700 .72rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}.stamp{font-size:1.5rem;color:var(--green)}h1{margin:14px 0 5px;font-size:clamp(2rem,7vw,3rem);letter-spacing:-.04em}.intro{margin:0 0 24px;color:var(--muted);line-height:1.55}.score-row{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#faf8f2;font:700 .9rem Arial,sans-serif}.meter{height:7px;margin:-7px 0 20px;overflow:hidden;border-radius:10px;background:#e7e5dc}.meter span{display:block;width:0;height:100%;background:var(--green);transition:width .25s}.round{color:var(--muted);font:700 .75rem Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}.clue{min-height:100px;margin:10px 0 20px;padding:20px;border-left:4px solid var(--gold);border-radius:0 14px 14px 0;background:#f8f5ed;font-size:1.25rem;line-height:1.5}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer,.control{min-height:50px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:700 .95rem Arial,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}.answer:hover:not(:disabled){transform:translateY(-2px);border-color:#9db7a3;background:#f0f5ef}.answer:focus-visible,.control:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.answer:disabled{cursor:default}.answer.correct{border-color:#8eae91;background:#eaf3e9;color:#285336}.answer.wrong{border-color:#d4a09a;background:#faeeeb;color:var(--red)}.message{min-height:48px;margin:18px 0 8px;color:var(--green);font-weight:700;line-height:1.45}.message.error{color:var(--red)}.actions{display:flex;gap:10px}.control.primary{flex:1;border-color:var(--green);background:var(--green);color:#fff}.control.primary:hover:not(:disabled){background:var(--green-dark)}.control.secondary{background:#f1eee7;color:#5e6058}.control:disabled{opacity:.5;cursor:not-allowed}.footer{margin:20px 0 0;text-align:center;font: .82rem Arial,sans-serif}.footer a{color:var(--green)}@media(max-width:460px){.answers{grid-template-columns:1fr}.score-row{font-size:.82rem}}
+  </style>
+</head>
+<body>
+  <main class="game" aria-labelledby="title">
+    <div class="top"><span>Travel mini game</span><span class="stamp" aria-hidden="true">✈</span></div>
+    <h1 id="title">Passport Quiz</h1>
+    <p class="intro">Read the clue, choose the destination, and see how many places you can recognize.</p>
+    <div class="score-row"><span id="score">Score: 0</span><span id="streak">Best streak: 0</span></div>
+    <div class="meter" aria-hidden="true"><span id="progress"></span></div>
+    <p class="round" id="round">Question 1 of 8</p>
+    <p class="clue" id="clue" aria-live="polite"></p>
+    <div class="answers" id="answers" role="group" aria-label="Choose a destination"></div>
+    <p class="message" id="message" role="status" aria-live="polite">Pick your answer to begin!</p>
+    <div class="actions"><button class="control primary" id="next" type="button" disabled>Next clue</button><button class="control secondary" id="restart" type="button">Start over</button></div>
+    <p class="footer"><a href="fromscratch.html">← Back to travel page</a></p>
+  </main>
+  <script>
+    (()=>{
+      const bank=[
+        {place:"Japan",clue:"Ride the shinkansen, see Mount Fuji, and find thousands of red torii gates at Fushimi Inari."},
+        {place:"Peru",clue:"Explore the Sacred Valley and the Inca citadel of Machu Picchu high in the Andes."},
+        {place:"Italy",clue:"Visit the Colosseum, enjoy fresh pasta, and travel by gondola through Venice's canals."},
+        {place:"France",clue:"See the Eiffel Tower, wander through the Louvre, and taste pastries in a neighborhood café."},
+        {place:"Costa Rica",clue:"Zip-line through a cloud forest, visit Arenal Volcano, and look for sloths in a tropical reserve."},
+        {place:"England",clue:"Hear Big Ben chime, explore historic castles, and take the Tube around London."},
+        {place:"New Zealand",clue:"Hike dramatic fjords, visit glowworm caves, and discover landscapes made famous by Middle-earth."},
+        {place:"Egypt",clue:"Follow the Nile and see the ancient pyramids of Giza rising from the desert."},
+        {place:"Greece",clue:"Explore whitewashed island villages and the ancient Acropolis overlooking Athens."},
+        {place:"Iceland",clue:"Soak in geothermal hot springs, watch for the northern lights, and travel past waterfalls and glaciers."},
+        {place:"Brazil",clue:"Visit Rio de Janeiro, see Christ the Redeemer, and explore the vast Amazon rainforest."},
+        {place:"Thailand",clue:"Explore ornate Bangkok temples, float through a lively market, and relax on a tropical beach."}
+      ];
+      const total=8, els={score:document.getElementById('score'),streak:document.getElementById('streak'),progress:document.getElementById('progress'),round:document.getElementById('round'),clue:document.getElementById('clue'),answers:document.getElementById('answers'),message:document.getElementById('message'),next:document.getElementById('next'),restart:document.getElementById('restart')};
+      let questions=[],index=0,score=0,streak=0,best=0,answered=false;
+      function shuffle(items){return [...items].sort(()=>Math.random()-.5)}
+      function start(){questions=shuffle(bank).slice(0,total);index=0;score=0;streak=0;answered=false;render()}
+      function render(){
+        const done=index>=questions.length;
+        els.score.textContent=`Score: ${score}`;els.streak.textContent=`Best streak: ${best}`;
+        els.progress.style.width=`${(index/questions.length)*100}%`;
+        els.answers.replaceChildren();els.next.disabled=true;
+        if(done){els.round.textContent='Trip complete';els.clue.textContent='You made it around the map!';els.message.className='message';els.message.textContent=`Final score: ${score} out of ${total}. ${score===total?'Perfect trip!':score>=5?'Great exploring!':'Ready for another trip?'}`;els.progress.style.width='100%';return}
+        const q=questions[index];els.round.textContent=`Question ${index+1} of ${total}`;els.clue.textContent=q.clue;els.message.className='message';els.message.textContent=answered?'Choose Next clue to continue.':'Pick your answer to begin!';
+        const distractors=shuffle(bank.filter(item=>item.place!==q.place)).slice(0,3).map(item=>item.place);
+        shuffle([q.place,...distractors]).forEach(place=>{const b=document.createElement('button');b.type='button';b.className='answer';b.textContent=place;b.addEventListener('click',()=>choose(b,place,q.place));els.answers.append(b)});
+      }
+      function choose(button,choice,answer){if(answered)return;answered=true;const buttons=[...els.answers.children];buttons.forEach(b=>{b.disabled=true;if(b.textContent===answer)b.classList.add('correct')});if(choice===answer){score++;streak++;best=Math.max(best,streak);els.message.className='message';els.message.textContent='Correct! Your passport just earned another stamp.'}else{streak=0;button.classList.add('wrong');els.message.className='message error';els.message.textContent=`Not quite — the destination was ${answer}.`};els.score.textContent=`Score: ${score}`;els.streak.textContent=`Best streak: ${best}`;els.next.disabled=false;els.next.textContent=index===total-1?'See results':'Next clue'}
+      els.next.addEventListener('click',()=>{if(!answered)return;index++;answered=false;els.next.textContent='Next clue';render()});els.restart.addEventListener('click',start);start();
+    })();
+  </script>
+</body>
+</html>
